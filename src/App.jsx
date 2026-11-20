@@ -4,6 +4,7 @@ import Prompt from './components/Prompt';
 import Section from './components/Section';
 import ContactList from './components/ContactList';
 import ProjectCard from './components/ProjectCard';
+import Highlight from './components/Highlight';
 import {
   typedStrings,
   about,
@@ -31,7 +32,7 @@ function App() {
           />
         </div>
         <div className="mt-6 pl-4 text-sm">
-          <ContactList ids={['email', 'phone-uk', 'website']} />
+          <ContactList ids={['email', 'phone-uk', 'linkedin', 'github']} />
         </div>
       </header>
 
@@ -70,7 +71,9 @@ function App() {
                 [{experience.period}] : {experience.location}
               </span>
               <h4 className="text-term-green font-bold mt-1">Role: {experience.role}</h4>
-              <p className="text-term-white text-sm mt-2">{experience.intro}</p>
+              <p className="text-term-white text-sm mt-2">
+                <Highlight text={experience.intro} />
+              </p>
 
               <div className="mt-4 space-y-5">
                 {experience.groups.map((g) => (
@@ -78,7 +81,9 @@ function App() {
                     <h5 className="text-term-green">{g.title}</h5>
                     <ul className="list-disc list-outside text-term-white ml-5 mt-1 space-y-1 text-sm">
                       {g.items.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>
+                          <Highlight text={item} />
+                        </li>
                       ))}
                     </ul>
                   </div>

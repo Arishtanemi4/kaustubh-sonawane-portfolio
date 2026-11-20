@@ -39,40 +39,40 @@ export const experience = {
   period: 'July 2022 – July 2025',
   location: 'Mumbai, India',
   intro:
-    'Built the first GenAI systems at the company, first as one of two people on the team, then alongside a growing team. In year 3 I was the de facto lead for 2–4 interns. I worked directly with Client Service, Compliance, Investment and Marketing.',
+    'Built the **first GenAI systems** at the company, first as one of two people on the team, then alongside a growing team. In year 3 I was the **de facto lead for 2–4 interns**. I worked directly with Client Service, Compliance, Investment and Marketing.',
   groups: [
     {
       title: 'GenAI & RAG',
       items: [
-        'Designed and built department-specific RAG apps end to end (React front end, FastAPI back end, embeddings pipeline and vector database) for Compliance, Client Service and Investment, with a separate pgvector store per department.',
-        'Allocated models by cost: self-hosted Llama-3 on a GPU EC2 instance for Client Service, the largest department, and Azure OpenAI for the others.',
+        'Designed and built **department-specific RAG apps end to end** (React front end, FastAPI back end, embeddings pipeline and vector database) for Compliance, Client Service and Investment, with a separate **pgvector** store per department. Won **Best Team Project 2025**.',
+        'Allocated models by cost: **self-hosted Llama-3** on a GPU EC2 instance for Client Service, the largest department, and **Azure OpenAI** for the others.',
         'Controlled behaviour through version-controlled system prompts, with Compliance reviewing every app.',
-        'Built a WhatsApp fund-comparison bot (Netcore API). Azure OpenAI picks the comparison and its parameters, calls Python tools over SQL-backed fund data, and replies with a chart PDF. Used by roughly 50–100 people a day (my estimate).',
-        'Fixed unreliable tool calls by adding multiple example inputs to the JSON tool definitions.',
+        'Built a **WhatsApp fund-comparison bot** (Netcore API). Azure OpenAI picks the comparison and its parameters, calls Python tools (**tool calling**) over SQL-backed fund data, and replies with a chart PDF. Used by **roughly 50–100 people a day** (my estimate).',
+        'Fixed unreliable tool calls by adding **multiple example inputs** to the JSON tool definitions.',
       ],
     },
     {
       title: 'Automation',
       items: [
-        'Built a Python automation job on AWS SageMaker that parses 300+ credit-rating emails a day (ICRA, India Ratings, CRISIL), fuzzy-matches the companies analysts track and sends a consolidated daily digest, saving 60 analyst hours a month.',
+        'Built a Python automation job on AWS SageMaker that parses **300+ credit-rating emails a day** (ICRA, India Ratings, CRISIL), fuzzy-matches the companies analysts track and sends a consolidated daily digest, saving **60 analyst hours a month**. Won **Best Team Project 2024**.',
         'Moved parsing from AWS Textract to Azure OpenAI when one agency started sending emails as images.',
       ],
     },
     {
       title: 'Data Engineering & Analytics',
       items: [
-        'Designed the normalized PostgreSQL schema behind the internal analytics platform, with optimized queries and SQL functions and procedures for data insertion.',
-        'Wrote the Python pipelines that pull the licensed Morningstar API for every fund in the Indian mutual fund market (2023–2025) and merge it with legacy analyst Excel data.',
-        'Built Power BI dashboards for fortnightly credit report analysis, moving analysts off Excel and saving 10 hours a week. Later rebuilt them in React for the nationwide client service team, where Power BI licensing was too costly.',
-        'Ran Market Basket Analysis (Apriori) to give the marketing team customer buying patterns.',
+        'Designed the **normalized PostgreSQL schema** behind the internal analytics platform, with optimized queries and SQL functions and procedures for data insertion.',
+        'Wrote the Python pipelines that pull the licensed **Morningstar API** for **every fund in the Indian mutual fund market** (2023–2025) and merge it with legacy analyst Excel data.',
+        'Built Power BI dashboards for fortnightly credit report analysis, moving analysts off Excel and saving **10 hours a week**. Later **rebuilt them in React** for the nationwide client service team, where Power BI licensing was too costly.',
+        'Ran **Market Basket Analysis (Apriori)** to give the marketing team customer buying patterns.',
       ],
     },
     {
       title: 'Cloud, MLOps & Security',
       items: [
-        'Designed the AWS architecture (EC2, S3, ECR, Lambda, EventBridge, SageMaker) for the GenAI apps and analytics platform. Frontend (Nginx) and FastAPI microservices run in separate Docker containers.',
-        'Restricted access with Security Groups, 3-tier role-based access control over LDAP, and an Nginx reverse proxy. These fixes took the app through the security team’s VAPT.',
-        'Set up a one-click Jenkins + GitLab CI/CD deploy of the dev or prod branch.',
+        'Designed the **AWS architecture** (EC2, S3, ECR, Lambda, EventBridge, SageMaker) for the GenAI apps and analytics platform. Frontend (Nginx) and FastAPI microservices run in separate Docker containers.',
+        'Restricted access with Security Groups, **3-tier role-based access control** over LDAP, and an Nginx reverse proxy. These fixes took the app through the security team’s **VAPT**.',
+        'Set up a **one-click Jenkins + GitLab CI/CD** deploy of the dev or prod branch.',
       ],
     },
   ],
