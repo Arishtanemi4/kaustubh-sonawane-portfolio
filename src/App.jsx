@@ -1,24 +1,28 @@
-import React from 'react';
-import { ReactTyped } from "react-typed";
+import { ReactTyped } from 'react-typed';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import Prompt from './components/Prompt';
-import { FaGithub, FaLinkedin, FaEnvelope, FaMobile, FaPhone } from 'react-icons/fa';
+import Section from './components/Section';
+import ContactList from './components/ContactList';
+import ProjectCard from './components/ProjectCard';
+import {
+  typedStrings,
+  about,
+  experience,
+  achievements,
+  projects,
+  skills,
+  education,
+} from './data/portfolio';
 
 function App() {
   return (
     <div className="min-h-screen p-4 md:p-8 max-w-4xl mx-auto">
-
-      {/* --- HEADER SECTION --- */}
+      {/* --- HEADER --- */}
       <header className="mb-12">
         <Prompt command="./init_sequence.sh" />
-        <div className="text-lg md:text-xl pl-4 border-l-2 border-term-gray/30">
+        <div className="text-lg md:text-xl pl-4 border-l-2 border-term-gray/30 min-h-[3.5rem]">
           <ReactTyped
-            strings={[
-              "Initializing system...",
-              "Loading Data Scientist profile...",
-              "Loading Cloud Architect modules...",
-              "Subject: Bridging complex financial data with scalable infrastructure.",
-              "Status: ONLINE."
-            ]}
+            strings={typedStrings}
             typeSpeed={40}
             backSpeed={20}
             loop={false}
@@ -26,149 +30,160 @@ function App() {
             showCursor={true}
           />
         </div>
+        <div className="mt-6 pl-4 text-sm">
+          <ContactList ids={['email', 'phone-uk', 'website']} />
+        </div>
       </header>
 
       <main className="space-y-16">
-
-        {/* --- ABOUT SECTION --- */}
-        <section id="about">
-          <Prompt path="~/about" command="cat summary.txt" />
-          <div className="pl-4 text-term-white">
-            <p className="mb-4">
-              <span className="text-term-cyan">Currently:</span> Pursuing MSc Data Science at University of Bristol (2025-2026).
+        {/* --- ABOUT --- */}
+        <Section id="about" path="~/about" command="cat summary.txt">
+          <div className="text-term-white space-y-4">
+            <p>
+              <span className="text-term-cyan">Currently:</span> {about.current}
             </p>
             <p>
-              I had always been a curios person ever since my school days, ever eager to try out and learn things. I explored a variety of domains like web development, game development, augmented reality in my college before picking Data, the field I truly felt passionate about. Whether it be Data Science, Data Engineering, Data Analysis, Machine Learning or Artificial Intelligence I have dellved deep into them and loved every single moment. Once I did not just stop there, I aim to become a full-stack developer who along with Data and AIML can handle front-end, back-end, cloud, infra.
+              <span className="text-term-cyan">Availability:</span> {about.availability}
             </p>
+            {about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
-        </section>
+          <dl className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {about.stats.map((s) => (
+              <div key={s.label} className="border border-term-gray/50 p-3 bg-term-bg/50">
+                <dt className="text-2xl text-term-cyan">{s.value}</dt>
+                <dd className="text-xs text-term-gray">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
 
-
-        {/* --- EXPERIENCE SECTION (The Core) --- */}
+        {/* --- EXPERIENCE --- */}
         <section id="experience">
           <Prompt path="~/work_history" command="cat career.log" />
-          
-          <div className="pl-2 space-y-8 relative border-l border-term-gray/30 ml-2">
-            {/* Job 3: Cloud Architect */}
+          <div className="pl-2 relative border-l border-term-gray/30 ml-2">
             <div className="pl-6 relative">
-               <div className="absolute w-3 h-3 bg-term-cyan rounded-full -left-[7px] top-1.5"></div>
-              <h3 className="text-xl text-term-cyan">HDFC Asset Management Company Limited</h3>
-              <span className="text-term-cyan">[July 2022 – July 2025] : Mumbai, India</span>
-              
-              <div className="mb-4">
-                <h4 className="text-term-green font-bold"> Role: AI Solutions Engineer</h4>
-                <ul className="list-disc list-inside text-term-white pl-4 mt-2 space-y-1">
-                  <p><span className="text-term-green">RAG Developer</span></p>
-                  <li>Developed GenAI applications for internal company use to answer department specific queries.</li>
-                  <li>Designed and Maintained Vector Database using FAISS for internal company documents.</li>
-                  <li>Developed an automation job to read over 300 mails daily and transform the incoming unstructured data to structured format and save <span className="text-term-cyan">60 manual analyst hours a month.</span></li>
+              <div className="absolute w-3 h-3 bg-term-cyan rounded-full -left-[7px] top-1.5"></div>
+              <h3 className="text-xl text-term-cyan">{experience.company}</h3>
+              <span className="text-term-cyan">
+                [{experience.period}] : {experience.location}
+              </span>
+              <h4 className="text-term-green font-bold mt-1">Role: {experience.role}</h4>
+              <p className="text-term-white text-sm mt-2">{experience.intro}</p>
 
-                  <p><span className="text-term-green">Data Analyst</span></p>
-                  <li>Analyzed customer data and drew insights using Python Pandas.</li>
-                  <li>Developed Power BI dashboards for fortnightly credit report analysis thus, migrating financial analysts from excel to Power BI and improving analyst efficiency by <span className="text-term-cyan">10 hours a week.</span></li>
-                  <li>Identified customer buying patterns using Market Basket Analysis by implementing the Apriori Algorithm</li>
-
-                  <p><span className="text-term-green">Data Engineer</span></p>
-                  <li>Designed Normalized SQL Schema for internal analytics platform.</li>
-                  <li>Developed Optimized SQL queries for data preprocessing.</li>
-                  <li>Automated Data preprocessing pipelines using AWS SageMaker.</li>
-                  <li>Developed SQL Functions and Procedures for efficient data insertion.</li>
-                  
-                  <p><span className="text-term-green">Cloud Architect</span></p>
-                  <li>Designed the Infra Architecture for internal analytics platform and Gen AI Applications on AWS.</li>
-                  <li>Administered Security roles and policies using AWS Security Groups.</li>
-                  <li>Deployed Nginx reverse proxy to minimize external security threat to below <span className="text-term-cyan">1%.</span></li>
-                  <li>Coordinated deployment automation of multiple environments by harnessing Jenkins and GitLab using a CI/CD pipeline.</li>
-                  <li>Managed multiple Conda Python environments using Docker.</li>
-
-                </ul>
+              <div className="mt-4 space-y-5">
+                {experience.groups.map((g) => (
+                  <div key={g.title}>
+                    <h5 className="text-term-green">{g.title}</h5>
+                    <ul className="list-disc list-outside text-term-white ml-5 mt-1 space-y-1 text-sm">
+                      {g.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* --- SKILLS SECTION --- */}
-        <section id="skills">
-          <Prompt path="~/skills" command="./run_diagnostics.sh --full" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-4">
-            
-            <div className="border border-term-gray/50 p-4 bg-term-bg/50">
-              <h3 className="text-term-cyan mb-2 border-b border-term-gray/30 pb-1">[Cloud & DevOps]</h3>
-              <p className="text-sm text-term-white">
-                AWS, Docker, Linux Shell Scripting, GitLab, Nginx.
-              </p>
-            </div>
+        {/* --- ACHIEVEMENTS --- */}
+        <Section id="achievements" path="~/achievements" command="ls -l --trophies">
+          <ul className="space-y-4">
+            {achievements.map((a) => (
+              <li key={a.title} className="border-l-2 border-term-green pl-4">
+                <h3 className="text-term-cyan">
+                  {a.href ? (
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                      {a.title} ↗
+                    </a>
+                  ) : (
+                    a.title
+                  )}
+                </h3>
+                <p className="text-sm text-term-white">{a.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-            <div className="border border-term-gray/50 p-4 bg-term-bg/50">
-              <h3 className="text-term-cyan mb-2 border-b border-term-gray/30 pb-1">[Data Engineering]</h3>
-              <p className="text-sm text-term-white">
-                ETL Pipelines, SQL, Vector Databases (FAISS for RAG).
-              </p>
-            </div>
-
-            <div className="border border-term-gray/50 p-4 bg-term-bg/50">
-              <h3 className="text-term-cyan mb-2 border-b border-term-gray/30 pb-1">[Backend Dev]</h3>
-              <p className="text-sm text-term-white">
-                Python (FastAPI), RESTful APIs, Microservices Arch.
-              </p>
-            </div>
-
-             <div className="border border-term-gray/50 p-4 bg-term-bg/50">
-              <h3 className="text-term-cyan mb-2 border-b border-term-gray/30 pb-1">[Data Science]</h3>
-              <p className="text-sm text-term-white">
-                Pandas, Scikit-Learn, NLP (LangChain/LLMs), PowerBI.
-              </p>
-            </div>
-
+        {/* --- PROJECTS --- */}
+        <Section id="projects" path="~/projects" command="git log --featured">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {projects.map((p) => (
+              <ProjectCard key={p.name} project={p} />
+            ))}
           </div>
-        </section>
+          <a
+            href="https://github.com/Arishtanemi4?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-4 text-term-green hover:text-term-cyan transition-colors"
+          >
+            [see all repositories on GitHub ↗]
+          </a>
+        </Section>
 
-        {/* --- EDUCATION SECTION --- */}
-        <section id="education">
-          <Prompt path="~/education" command="cat credentials.json" />
-          <div className="pl-4 space-y-6">
-            <div>
-               <div className="flex justify-between text-term-cyan">
-                <h3>MSc. Data Science</h3>
-                <span>[Sep 2025 - Aug 2026]</span>
-               </div>
-              <div className="text-term-white">University of Bristol, Bristol, UK</div>
-            </div>
-            
-            <div>
-               <div className="flex justify-between text-term-cyan">
-                <h3>B.Tech (IT) + MBA (Tech Management)</h3>
-                <span>[June 2017 - April 2022]</span>
-               </div>
-              <div className="text-term-white">NMIMS, Mumbai</div>
-               <div className="text-sm text-term-white mt-1">5-year Integrated Dual Degree.</div>
-            </div>
+        {/* --- SKILLS --- */}
+        <Section id="skills" path="~/skills" command="./run_diagnostics.sh --full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {skills.map((s) => (
+              <div key={s.title} className="border border-term-gray/50 p-4 bg-term-bg/50">
+                <h3 className="text-term-cyan mb-2 border-b border-term-gray/30 pb-1">[{s.title}]</h3>
+                <p className="text-sm text-term-white">{s.items}</p>
+              </div>
+            ))}
           </div>
-        </section>
+        </Section>
+
+        {/* --- EDUCATION --- */}
+        <Section id="education" path="~/education" command="cat credentials.json">
+          <div className="space-y-6">
+            {education.map((e) => (
+              <div key={e.title}>
+                <div className="flex flex-col sm:flex-row sm:justify-between text-term-cyan">
+                  <h3>{e.title}</h3>
+                  <span>[{e.period}]</span>
+                </div>
+                <div className="text-term-white">{e.place}</div>
+                <div className="text-sm text-term-white mt-1">{e.note}</div>
+              </div>
+            ))}
+          </div>
+        </Section>
       </main>
 
       {/* --- FOOTER / CONTACT --- */}
-      <footer className="mt-20 border-t border-term-gray/30 pt-6 pb-10 text-center md:text-left">
+      <footer id="contact" className="mt-20 border-t border-term-gray/30 pt-6 pb-10">
         <Prompt command="exit" />
-        <div className="pl-4 mt-4 flex flex-col md:flex-row items-center gap-6">
-          <span className="text-term-white"># Session terminated. Connect via:</span>
-          <div className="flex gap-6 text-xl">
-            {/* Replace # with your actual links */}
-            <a href="http://www.linkedin.com/in/kaustubhson4" className="hover:text-term-cyan transition-colors"><FaLinkedin /></a>
-            <a href="http://www.github.com/Arishtanemi4" className="hover:text-term-cyan transition-colors"><FaGithub /></a>
+        <div className="pl-4 mt-4">
+          <div className="flex flex-wrap items-center gap-6 mb-4">
+            <span className="text-term-white"># Session terminated. Connect via:</span>
+            <div className="flex gap-6 text-xl">
+              <a
+                href="https://www.linkedin.com/in/kaustubhson4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="hover:text-term-cyan transition-colors"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href="https://github.com/Arishtanemi4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="hover:text-term-cyan transition-colors"
+              >
+                <FaGithub />
+              </a>
+            </div>
           </div>
+          <ContactList showCopyAll />
         </div>
-        <div className="pl-4 mt-4 flex flex-col md:flex-row items-center gap-6">
-          <span className="text-term-white"># Email: ksstubh.sonawane@gmail.com </span>
-        </div>
-        <div className="pl-4 mt-2 flex flex-col md:flex-row items-center gap-6">
-          <span className="text-term-white"># Mobile: +44 7388229743</span>
-        </div>
-         {/* <div className="text-term-white/50 text-xs text-center mt-8">
-            © {new Date().getFullYear()} // Built with React + Tailwind + Caffeine
-         </div> */}
       </footer>
-
     </div>
   );
 }
