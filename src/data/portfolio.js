@@ -19,7 +19,7 @@ export const typedStrings = [
 ];
 
 export const about = {
-  current: 'MSc Data Science, University of Bristol (Sep 2025 – Sep 2026, awaiting result).',
+  current: 'MSc Data Science, University of Bristol (Sep 2025 – Sep 2026, passed with Merit).',
   availability: 'Based in Bristol, UK. Student Visa, eligible for the Graduate Visa (2 years of full working rights).',
   paragraphs: [
     'I am an AI Solutions Engineer and Forward Deployed Engineer with about 3 years of industry experience at HDFC Asset Management Company, building GenAI, data and MLOps systems for Compliance, Client Service and Investment teams in a regulated financial setting.',
@@ -154,7 +154,7 @@ export const education = [
     title: 'MSc. Data Science',
     period: 'Sep 2025 - Sep 2026',
     place: 'University of Bristol, Bristol, UK',
-    note: 'Result awaited.',
+    note: 'Passed with Merit.',
   },
   {
     title: 'B.Tech (IT) + MBA (Tech Management)',
