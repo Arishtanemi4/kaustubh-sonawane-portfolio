@@ -12,7 +12,7 @@ export const contact = [
 
 export const typedStrings = [
   'Initializing system...',
-  'Loading AI Solutions Engineer profile...',
+  'Loading Forward Deployed AI Solutions Engineer profile...',
   'Loading Data Scientist modules...',
   'Subject: Building GenAI and data systems for regulated finance.',
   'Status: ONLINE.',
@@ -22,7 +22,7 @@ export const about = {
   current: 'MSc Data Science, University of Bristol (Sep 2025 – Sep 2026, passed with Merit).',
   availability: 'Based in Bristol, UK. Student Visa, eligible for the Graduate Visa (2 years of full working rights).',
   paragraphs: [
-    'I am an AI Solutions Engineer and Forward Deployed Engineer with about 3 years of industry experience at HDFC Asset Management Company, building GenAI, data and MLOps systems for Compliance, Client Service and Investment teams in a regulated financial setting.',
+    'I am a Forward Deployed AI Solutions Engineer with about 3 years of industry experience at HDFC Asset Management Company, building GenAI, data and MLOps systems for Compliance, Client Service and Investment teams in a regulated financial setting.',
     'I have always been curious, and I tried web development, game development and augmented reality at college before settling on data. I have since worked across data science, data engineering, analytics, machine learning and AI. I now aim to be a full-stack engineer who pairs data and AI/ML with front end, back end, cloud and infrastructure.',
   ],
   stats: [
@@ -35,7 +35,7 @@ export const about = {
 
 export const experience = {
   company: 'HDFC Asset Management Company Ltd.',
-  role: 'AI Solutions Engineer / Forward Deployed Engineer',
+  role: 'Forward Deployed AI Solutions Engineer',
   period: 'July 2022 – July 2025',
   location: 'Mumbai, India',
   intro:
